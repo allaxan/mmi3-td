@@ -1,7 +1,7 @@
 import Movie from '#models/movie'
 import tmdb, { type TmdbMovie } from '#services/tmdb_service'
 import { BaseSeeder } from '@adonisjs/lucid/seeders'
-import { DateTime } from 'luxon'
+import { toMovieAttribute } from '#services/tmdb_service'
 
 const PAGES_TO_FETCH = 5
 
@@ -20,19 +20,7 @@ export default class extends BaseSeeder {
       }
     }
 
-    const payload = [...movies.values()].map((movie) => ({
-      tmdbId: movie.id,
-      title: movie.title,
-      originalTitle: movie.original_title,
-      overview: movie.overview || null,
-      posterPath: movie.poster_path,
-      backdropPath: movie.backdrop_path,
-      releaseDate: movie.release_date ? DateTime.fromISO(movie.release_date) : null,
-      voteAverage: movie.vote_average,
-      voteCount: movie.vote_count,
-      popularity: movie.popularity,
-      originalLanguage: movie.original_language,
-    }))
+    const payload = [...movies.values()].map(toMovieAttribute)
 
     await Movie.updateOrCreateMany('tmdbId', payload)
   }

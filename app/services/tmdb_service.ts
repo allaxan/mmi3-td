@@ -1,5 +1,7 @@
 import env from '#start/env'
 import ky, { type KyInstance } from 'ky'
+import { DateTime } from 'luxon'
+
 
 /**
  * https://developer.themoviedb.org/reference/movie-popular-list
@@ -18,6 +20,21 @@ export interface TmdbMovie {
   original_language: string
 }
 
+export function toMovieAttribute(movie: TmdbMovie) {
+  return {
+    tmdbId: movie.id,
+    title: movie.title,
+    originalTitle: movie.original_title,
+    overview: movie.overview || null,
+    posterPath: movie.poster_path,
+    backdropPath: movie.backdrop_path,
+    releaseDate: movie.release_date ? DateTime.fromISO(movie.release_date) : null,
+    voteAverage: movie.vote_average,
+    voteCount: movie.vote_count,
+    popularity: movie.popularity,
+    originalLanguage: movie.original_language,
+  }
+}
 export class TmdbService {
   #client: KyInstance
 
