@@ -1,19 +1,19 @@
 # AGENTS.md
 
 ## Projet
-<!-- stack : AdonisJS 7, Lucid, SQLite (better-sqlite3), Inertia + React, Luxon -->
-<!-- où sont les modèles, services, contrôleurs, pages React ? -->
+AdonisJS 7 + Lucid + SQLite + Inertia/React. Services dans `app/services`, pages dans `inertia/pages`.
 
 ## Commandes
-<!-- serveur, migrations, seed, typecheck, (plus tard : worker) -->
+- Serveur : `npm run dev`
+- Migrations : `node ace migration:run`
+- Vérifier : `npm run typecheck`
 
-## Contraintes du TP
-<!-- tâches de fond : uniquement @adonisjs/queue (driver database), files `tmdb` et `mails` -->
-<!-- interdits : cron système, node-cron, setInterval, traitement dans une requête HTTP -->
-<!-- fuseau horaire : Europe/Paris pour les planifications -->
-
-## Conventions
-<!-- langue des commentaires, format des commits (regarde `git log` : feat(scope): ...) -->
+## Règles du TP
+- Tâches de fond et planification : uniquement `@adonisjs/queue` (pas de cron, `node-cron` ni `setInterval`).
+- Files : `tmdb` pour TMDB, `mails` pour les emails.
+- Horaires en `Europe/Paris`.
+- Commentaires en français, commits au format `feat(scope): ...`.
 
 ## Interdits
-<!-- ne jamais lire ni commiter .env ; ne pas modifier une migration déjà jouée -->
+- Ne jamais lire ni commiter `.env`.
+- Ne pas modifier une migration déjà jouée.
