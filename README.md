@@ -54,6 +54,24 @@ pour déboguer.
 ### Étape 3 : les jobs de synchronisation
 next_run_at vaut 2026-12-15T02:00:00Z en UTC, soit 15/12/2026 à 03:00 à Paris. Ce décalage d'une heure est la preuve que .timezone('Europe/Paris') fonctionne. Sans cette ligne, ce serait 3h UTC, donc 4h à Paris.
 
+## Étape 4 : Synchro tous les jours à 3h
+
+Dans `start/scheduler.ts` :
+
+    SyncAllMovies.schedule()
+      .cron('0 3 * * *')
+      .timezone('Europe/Paris')
+      .id('sync-all-movies')
+
+- **`.timezone('Europe/Paris')`** : sans ça, l'heure est en UTC. En base on voit `02:00 UTC`, donc 3h à Paris.
+- **`.id()`** : quand on redémarre le serveur, la planification est mise à jour au lieu d'être recréée en double. Vérifié avec `node ace queue:scheduler:list`.
+
+**Qui fait quoi :** le serveur web enregistre la planification en base, le worker la lit et lance le job.
+
+**Test :** j'ai mis `next_run_at` dans le passé, le worker a lancé la synchro tout de suite. Après ça, `run_count` est passé à 1 et la prochaine exécution a été calculée pour 3h.
+
+**Difficulté :** au début ça ne marchait pas, parce que le worker était arrêté et que ma modification dans TablePlus n'était pas enregistrée.
+
 ## Mon agent IA
 
 ### AGENTS.md
