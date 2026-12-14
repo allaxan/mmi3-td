@@ -35,7 +35,8 @@
     "#tests/*": "./tests/*.js",
     "#start/*": "./start/*.js",
     "#config/*": "./config/*.js",
-    "#enums/*": "./app/enums/*.js"
+    "#enums/*": "./app/enums/*.js",
+    "#jobs/*": "./app/jobs/*.js"
   },
   "devDependencies": {
     "@adonisjs/assembler": "^8.5.0",
@@ -68,6 +69,7 @@
     "@adonisjs/cors": "^3.0.0",
     "@adonisjs/inertia": "^5.0.1",
     "@adonisjs/lucid": "^22.4.2",
+    "@adonisjs/queue": "^0.7.0",
     "@adonisjs/session": "^8.1.0",
     "@adonisjs/shield": "^9.0.0",
     "@adonisjs/static": "^2.0.1",

@@ -37,6 +37,10 @@ const dbConfig = defineConfig({
          */
         paths: ['database/migrations'],
       },
+      schemaGeneration: {
+        excludeTables: ['queue_jobs', 'queue_schedules'],
+      },
+
     },
 
     /**
