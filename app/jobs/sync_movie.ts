@@ -19,7 +19,9 @@ export default class SyncMovie extends Job<SyncMoviePayload> {
     },
   }
 
-
+  async failed(error: Error) {
+    logger.error(`Failed to sync movie with id ${this.payload.movieId}: ${error.message}`)
+  }
 
   async execute() {
     const movie = await Movie.find(this.payload.movieId)
@@ -38,10 +40,5 @@ export default class SyncMovie extends Job<SyncMoviePayload> {
       }
       throw error
     }
-  }
-
-  async failed(error: Error) {
-    logger.error(`Failed to sync movie with id ${this.payload.movieId}:
-       ${error.message}`)
   }
 }
