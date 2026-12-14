@@ -38,10 +38,21 @@ le worker (node ace queue:work), qui exécute les jobs en arrière‑plan.
 Rien ne se perd : les jobs sont stockés en base. Si ça plante, ils sont toujours là et peuvent être relancés. Une boucle qui plante s'arrête et tout ce qui restait à faire est perdu.
 
 ### Étape 2 : mettre à jour un film depuis TMDB
-<!-- idem -->
+Le but est d'écrire une fonction qui met à jour un film avec les infos TMDB les plus récentes.
+
+Les films de la base viennent de TMDB, mais leurs informations changent
+avec le temps (note, nombre de votes, popularité, images…). Il faut donc
+un service qui récupère le détail d'un film sur TMDB (endpoint
+`GET /movie/{id}`) et met à jour le film en base.
+
+### Pourquoi ne pas tout réécrire à chaque fois ?
+Écrire seulement quand il y a un changement évite des requêtes inutiles en
+base. Renvoyer les changements permet aussi de savoir ce que la
+synchronisation a réellement modifié, ce qui est utile pour les logs et
+pour déboguer.
 
 ### Étape 3 : les jobs de synchronisation
-<!-- idem -->
+next_run_at vaut 2026-12-15T02:00:00Z en UTC, soit 15/12/2026 à 03:00 à Paris. Ce décalage d'une heure est la preuve que .timezone('Europe/Paris') fonctionne. Sans cette ligne, ce serait 3h UTC, donc 4h à Paris.
 
 ## Mon agent IA
 
