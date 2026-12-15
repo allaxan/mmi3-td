@@ -1,7 +1,18 @@
 import { type Data } from '@generated/data'
 import { Link } from '@adonisjs/inertia/react'
 
-export default function MovieCard({ movie }: { movie: Data.Movie.Variants['toSummary'] }) {
+type MovieCardProps = {
+  movie: Data.Movie.Variants['toSummary']
+  showReleaseDate?: boolean
+}
+
+export default function MovieCard({ movie, showReleaseDate }: MovieCardProps) {
+
+  const details =
+    showReleaseDate && movie.releaseDate
+      ? `Sortie le ${new Date(movie.releaseDate).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}`
+      : `${movie.releaseYear ?? '—'} · ${movie.voteAverage.toFixed(1)}/10`
+
   return (
     <Link route="movies.show" routeParams={{ id: movie.id }}>
       {movie.posterUrl ? (
@@ -10,9 +21,7 @@ export default function MovieCard({ movie }: { movie: Data.Movie.Variants['toSum
         <div className="poster-placeholder">Pas d&apos;affiche</div>
       )}
       <h3>{movie.title}</h3>
-      <p>
-        {movie.releaseYear ?? '—'} · {movie.voteAverage.toFixed(1)}/10
-      </p>
+      <p className="movie-card-meta">{details}</p>
     </Link>
   )
 }
