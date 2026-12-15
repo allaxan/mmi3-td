@@ -10,7 +10,7 @@ export default function MovieCard({ movie, showReleaseDate }: MovieCardProps) {
 
   const details =
     showReleaseDate && movie.releaseDate
-      ? `Sortie le ${new Date(movie.releaseDate).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}`
+      ? `Sortie le ${new Date(movie.releaseDate).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}`
       : `${movie.releaseYear ?? '—'} · ${movie.voteAverage.toFixed(1)}/10`
 
   return (
