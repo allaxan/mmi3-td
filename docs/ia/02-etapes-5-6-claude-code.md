@@ -37,3 +37,27 @@ Résumé de l'aide de l'agent, rédigé par l'agent à ma demande. Consigne : m'
 
 ## README
 - L'agent a corrigé uniquement la structure : le texte sur `next_run_at` était sous l'étape 3 alors qu'il concerne l'étape 4, les niveaux de titres étaient incohérents, l'exemple de `scheduler.ts` ne correspondait pas au code, et la section de l'étape 5 manquait. Le contenu reste à écrire par moi.
+
+## Étape 6, partie 2 : job, planification, commande, seeder (écrits par moi)
+
+### Le job `ImportUpcomingMovies`
+- Sur la file `tmdb`, avec `maxRetries: 3` et `exponentialBackoff()`. L'agent a vérifié dans les types de la librairie que `maxRetries` à la racine des options est un raccourci autorisé pour `retry.maxRetries`.
+- Erreur d'import : `'app/services/import_upcoming_movies'`. Deux fautes : il faut l'alias `#services/...`, et j'avais confondu le nom du service (`upcoming_import_service`) avec celui du job.
+- Testé avec le worker démarré : le log s'affiche dans le terminal du worker, pas dans le repl.
+
+### La planification à 2h
+- Première version : `cron('0 4 * * *')`, donc 4h, après la synchro de 3h. L'agent m'a rappelé le format cron (minute, heure, …). Il manquait aussi le `await`.
+- La planification n'apparaissait pas en base : je n'avais pas vraiment redémarré `npm run dev` après la modification. L'agent l'a vu en comparant l'heure d'enregistrement du fichier et l'heure de démarrage du serveur. Les planifications sont enregistrées au démarrage du serveur web.
+- Test du déclenchement : `next_run_at` mis à 1000 en ligne de commande (`sqlite3`). Run Count passé à 1, prochaine exécution recalculée à 01:00 UTC (2h à Paris).
+- Vérification demandée par le sujet : 4 films à venir sur 99 avant l'import, 55 sur 149 après.
+
+### La commande `movies:upcoming`
+- J'avais déclaré l'option avec `static flags = { ... }`, une syntaxe qui n'est pas celle d'Adonis, et passé un `importId` qui n'existe pas. J'étais bloqué : **l'agent a corrigé ces deux points à ma demande** (décorateur `@flags.boolean` + `declare queue`, payload vide `{}`).
+- J'ai écrit le cas sans `--queue` moi-même.
+- Résultat : `0 ajoutés, 53 mis à jour` sans `--queue` (pas de doublon) ; avec `--queue`, seulement « mis en file », les chiffres apparaissent dans le worker.
+
+### Le seeder
+- Premier `db:seed` « completed » alors que je n'avais pas encore enregistré la modification : « completed » prouve seulement qu'il n'y a pas eu d'erreur.
+- Ensuite, `importUpcomingMovies({ movies: payload })` : erreur `Expected 0 arguments`. Le service va chercher ses films lui-même.
+- Puis `importUpcomingMovies()({ movies: payload })` : erreur `This expression is not callable`, car on essayait d'appeler le résultat (un objet).
+- Version finale : `await importUpcomingMovies()` après l'import des films populaires. Même code que le job et la commande.
