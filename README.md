@@ -45,32 +45,38 @@ avec le temps (note, nombre de votes, popularité, images…). Il faut donc
 un service qui récupère le détail d'un film sur TMDB (endpoint
 `GET /movie/{id}`) et met à jour le film en base.
 
-### Pourquoi ne pas tout réécrire à chaque fois ?
+#### Pourquoi ne pas tout réécrire à chaque fois ?
 Écrire seulement quand il y a un changement évite des requêtes inutiles en
 base. Renvoyer les changements permet aussi de savoir ce que la
 synchronisation a réellement modifié, ce qui est utile pour les logs et
 pour déboguer.
 
 ### Étape 3 : les jobs de synchronisation
-next_run_at vaut 2026-12-15T02:00:00Z en UTC, soit 15/12/2026 à 03:00 à Paris. Ce décalage d'une heure est la preuve que .timezone('Europe/Paris') fonctionne. Sans cette ligne, ce serait 3h UTC, donc 4h à Paris.
+<!-- à compléter -->
 
-## Étape 4 : Synchro tous les jours à 3h
+### Étape 4 : Synchro tous les jours à 3h
 
 Dans `start/scheduler.ts` :
 
-    SyncAllMovies.schedule()
+    await SyncAllMovies.schedule({})
+      .id('sync-all-movies')
       .cron('0 3 * * *')
       .timezone('Europe/Paris')
-      .id('sync-all-movies')
+      .run()
 
 - **`.timezone('Europe/Paris')`** : sans ça, l'heure est en UTC. En base on voit `02:00 UTC`, donc 3h à Paris.
 - **`.id()`** : quand on redémarre le serveur, la planification est mise à jour au lieu d'être recréée en double. Vérifié avec `node ace queue:scheduler:list`.
+
+next_run_at vaut 2026-12-15T02:00:00Z en UTC, soit 15/12/2026 à 03:00 à Paris. Ce décalage d'une heure est la preuve que .timezone('Europe/Paris') fonctionne. Sans cette ligne, ce serait 3h UTC, donc 4h à Paris.
 
 **Qui fait quoi :** le serveur web enregistre la planification en base, le worker la lit et lance le job.
 
 **Test :** j'ai mis `next_run_at` dans le passé, le worker a lancé la synchro tout de suite. Après ça, `run_count` est passé à 1 et la prochaine exécution a été calculée pour 3h.
 
 **Difficulté :** au début ça ne marchait pas, parce que le worker était arrêté et que ma modification dans TablePlus n'était pas enregistrée.
+
+### Étape 5 : la commande movies:sync
+<!-- à compléter -->
 
 ## Mon agent IA
 

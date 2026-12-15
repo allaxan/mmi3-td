@@ -59,6 +59,18 @@ export class TmdbService {
     return response.results
   }
   
+  /**
+   * Récupère une page des prochaines sorties en salle en France.
+   * https://developer.themoviedb.org/reference/movie-upcoming-list
+   */
+  async upcoming(page: number = 1): Promise<{ results: TmdbMovie[]; totalPages: number }> {
+    const response = await this.#client
+      .get('movie/upcoming', { searchParams: { page, language: 'fr-FR', region: 'FR' } })
+      .json<{ results: TmdbMovie[]; total_pages: number }>()
+
+    return { results: response.results, totalPages: response.total_pages }
+  }
+
   async details(tmdbId: number): Promise<TmdbMovie> {
     return this.#client
       .get(`movie/${tmdbId}`, { searchParams: { language: 'fr-FR' } })

@@ -1,32 +1,23 @@
 import Movie from '#models/movie'
 import tmdb, { toMovieAttribute } from '#services/tmdb_service'
 
-export interface MovieSyncChanges {
-    title?: string
-    originalTitle?: string
-    overview?: string | null
-    posterPath?: string | null
-    backdropPath?: string | null
-    releaseDate?: Date | null
-    voteAverage?: number
-    voteCount?: number
-    popularity?: number
-    originalLanguage?: string
+export interface MovieChange {
+  column: string
+  before: unknown
+  after: unknown
 }
 
-export async function syncMovie(movie: Movie) {
+/**
+ * Met à jour un film depuis son détail TMDB.
+ * N'écrit en base que si quelque chose a changé et renvoie la liste des changements.
+ */
+export async function syncMovie(movie: Movie): Promise<MovieChange[]> {
+  const tmdbMovie = await tmdb.details(movie.tmdbId)
 
-    const tmdbMovie = await tmdb.details(movie.tmdbId)
+  movie.merge(toMovieAttribute(tmdbMovie))
 
-    const payload = toMovieAttribute(tmdbMovie)
-
-    movie.merge(payload)
-
-    if (movie.$isDirty) {
-        await movie.save()
-    }
-
-    const changes = Object.keys(movie.$dirty).map((column) => ({
+  // On lit les changements AVANT save() : après, Lucid vide $dirty
+  const changes = Object.keys(movie.$dirty).map((column) => ({
     column,
     before: movie.$original[column],
     after: movie.$dirty[column],

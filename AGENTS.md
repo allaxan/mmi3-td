@@ -17,3 +17,7 @@ AdonisJS 7 + Lucid + SQLite + Inertia/React. Services dans `app/services`, pages
 ## Interdits
 - Ne jamais lire ni commiter `.env`.
 - Ne pas modifier une migration déjà jouée.
+
+## Façon de travailler
+- Me guider en mini-étapes : expliquer, donner des indices ou un squelette, me laisser écrire le code, puis relire.
+- Ne jamais écrire une étape entière d'un coup.
