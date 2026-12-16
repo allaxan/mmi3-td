@@ -1,7 +1,6 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import Movie from '#models/movie'
 import MovieFollow from '#models/movie_follow'
-import auth from '#config/auth'
 
 export default class MovieFollowsController {
   async store({ params, auth, response }: HttpContext) {
@@ -23,18 +22,15 @@ export default class MovieFollowsController {
     return response.redirect().back()
   }
 
-  async destroy({ params, auth, response }: HttpContext) {
-
-
+    async destroy({ params, auth, response }: HttpContext) {
+    
     const user = auth.getUserOrFail()
 
-     await MovieFollow.query()
+    await MovieFollow.query()
       .where('userId', user.id)
       .where('movieId', params.id)
       .delete()
 
-      return reponse.redirect().back()
-     
-
+    return response.redirect().back()
   }
 }

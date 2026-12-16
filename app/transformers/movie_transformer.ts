@@ -23,6 +23,7 @@ export default class MovieTransformer extends BaseTransformer<Movie> {
       backdropUrl: this.resource.backdropUrl,
       voteCount: this.resource.voteCount,
       originalLanguage: this.resource.originalLanguage,
+      isUpcoming: this.resource.isUpcoming,
     }
   }
 }
