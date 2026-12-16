@@ -143,8 +143,20 @@ Pour la date, j'ai mis `timeZone: 'UTC'`. `new Date("2026-12-16")` lit la date �
 Si aucun film n'est à venir, le rail ne s'affiche pas, parce que `MovieRail` renvoie `null` quand la liste est vide.
  
 Vérification : le rail affiche 6 films avec « Sortie le … » dans le bon ordre et sans « Tout voir ». Les autres rails n'ont pas changé.
+
+Par exemple pour le 16 décembre en film il y aurai eu Avengers : Doomsday
  
 ---
+
+### Étape 8 : Suivre un film à venir
+
+Pour suivre un film a venir, il faudrait par exemple des alertes mails donc comme une newsletter, on a installé le paquet : `@adonisjs/mail` et on a configurer celui ci et on a choisi le plus connu qui est utilisé c'est le smtp, ce qui nous a créer donc dans `config/mail.ts` et ajoute les varibales dans `env.ts`
+  
+Le mailer utilisé par défaut `MAIL_MAILER`
+
+Pourquoi MailDev plutôt que ta vraie boîte mail ?
+
+On utilise MailDev plutôt que notre vrai boîte mail car imaginons qu'il y a un beug, la boite mail en envoie 100, personne ne recevera donc vraiment les 100 mails car c'est un webmail qui n'envoie pas les mails vraiment pour de vrai et apparait uniquement sur `http://localhost:1080`
  
 ## Mon agent IA
  
@@ -152,7 +164,7 @@ Vérification : le rail affiche 6 films avec « Sortie le … » dans le bon ord
  
 Le `AGENTS.md` explique le projet à l'agent : la stack, les commandes, les règles du TP (`@adonisjs/queue`, files `tmdb` et `mails`, heure de Paris) et les interdits (ne pas lire ni commit le `.env`).
  
-Règle ajoutée en cours de route : « me guider en mini-étapes ». Au début l'agent me donnait tout le code d'un coup et je ne comprenais pas ce que je rendais. Maintenant il découpe en petites étapes, me donne des indices, et c'est moi qui écris le code.
+Règle ajoutée en cours de route : « me guider en mini-étapes » plutôt que de faire les grosses étapes et que quand je bloque il me donne tout. Au début l'agent me donnait tout le code d'un coup quand je bloquais et je ne comprenais pas ce que je rendais. Maintenant il découpe en petites étapes, me donne des indices, et c'est moi qui écris le code et je trouve ça plus facile a comprendre.
  
 ### Skills
  
@@ -174,7 +186,7 @@ Pourquoi une file plutôt qu'un cron avec une boucle ? Les jobs sont gardés en 
  
 ### Étape 3 : un job par film
  
-Si TMDB rate sur un film, seul ce film est relancé. Avec un seul gros job, une erreur au 80ᵉ film ferait tout recommencer depuis le début.
+Si TMDB rate sur un film, seul ce film est relancé. Avec un seul gros job, une erreur au 80ᵉ film ferait tout recommencer depuis le début. Alors que là il reprendrai au 79e film.
  
 ### Étape 9 : alerte du jour J
  
