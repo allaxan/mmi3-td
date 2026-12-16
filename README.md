@@ -157,6 +157,20 @@ Le mailer utilisé par défaut `MAIL_MAILER`
 Pourquoi MailDev plutôt que ta vraie boîte mail ?
 
 On utilise MailDev plutôt que notre vrai boîte mail car imaginons qu'il y a un beug, la boite mail en envoie 100, personne ne recevera donc vraiment les 100 mails car c'est un webmail qui n'envoie pas les mails vraiment pour de vrai et apparait uniquement sur `http://localhost:1080`
+
+**La méthode `store()` du contrôleur de suivi** : j'ai bloqué sur cette étape. Au début j'avais écrit :
+
+    import auth from '#config/auth'
+    import user from '#models/user'
+    ...
+    user = await auth.authenticate()
+
+Ça ne marchait pas, et j'ai compris pourquoi :
+- `#config/auth` c'est la configuration, pas l'utilisateur de la requête. Le bon `auth` vient du contexte : `store({ auth }: HttpContext)`.
+- `user` était le modèle importé, je ne pouvais pas le remplacer. Il fallait une nouvelle variable `const user`.
+- La route est déjà protégée par le middleware `auth`, donc `auth.getUserOrFail()` suffit pour avoir l'utilisateur connecté.
+
+Ensuite l'IA m'a aidée pour la suite : trouver le film avec `findOrFail`, refuser s'il est déjà sorti avec `isUpcoming`, créer le suivi avec `firstOrCreate` et revenir sur la page avec `redirect().back()`.
  
 ## Mon agent IA
  
