@@ -1,5 +1,7 @@
 import env from '#start/env'
 import { MovieSchema } from '#database/schema'
+import { DateTime } from 'luxon'
+
 
 export default class Movie extends MovieSchema {
   get posterUrl(): string | null {
@@ -13,4 +15,19 @@ export default class Movie extends MovieSchema {
   get releaseYear(): number | null {
     return this.releaseDate ? this.releaseDate.year : null
   }
+
+  get isUpcoming(): boolean {
+    if (!this.releaseDate) {
+      return false
+    }
+    return this.releaseDate > DateTime.now()
+  }
 }
+  get isReleased(): boolean {
+    if (!this.releaseDate) {
+      return false
+    }
+    const today = DateTime.now().setZone('Europe/Paris').startOf('day')
+    return this.releaseDate >= today
+  }
+
